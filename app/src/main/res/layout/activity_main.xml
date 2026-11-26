@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="20dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="PC Remote" android:textColor="@color/red" android:textSize="26sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/btnSettings" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="⚙" android:textSize="28sp" android:textColor="@color/txt" android:padding="8dp"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="Sin comprobar" android:textColor="@color/muted" android:textSize="14sp"/>
+
+    <!-- Ajustes (ocultos por defecto) -->
+    <LinearLayout android:id="@+id/settingsPanel" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:visibility="gone" android:layout_marginTop="14dp">
+        <EditText android:id="@+id/ip" style="@style/Field" android:hint="IP del PC (ej. 192.168.1.50)" android:inputType="text"/>
+        <EditText android:id="@+id/port" style="@style/Field" android:hint="Puerto (8765)" android:inputType="number"/>
+        <EditText android:id="@+id/token" style="@style/Field" android:hint="Clave (la del agente en el PC)" android:inputType="textPassword"/>
+        <EditText android:id="@+id/mac" style="@style/Field" android:hint="MAC para encender (opcional, AA:BB:CC:DD:EE:FF)" android:inputType="text"/>
+        <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="10dp" android:text="Guardar y probar" android:textColor="#FFFFFF"
+            android:backgroundTint="@color/red"/>
+    </LinearLayout>
+
+    <Button android:id="@+id/btnSleep" style="@style/BigBtn" android:text="☾  Suspender"/>
+    <Button android:id="@+id/btnShutdown" style="@style/BigBtn" android:text="⏻  Apagar"/>
+    <Button android:id="@+id/btnRestart" style="@style/BigBtn" android:text="↻  Reiniciar"/>
+    <Button android:id="@+id/btnLock" style="@style/BigBtn" android:text="🔒  Bloquear"/>
+    <Button android:id="@+id/btnWake" style="@style/BigBtn" android:text="☀  Encender (Wake-on-LAN)"/>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp"
+        android:text="Mantén presionado Apagar o Reiniciar para ejecutar sin confirmar."
+        android:textColor="@color/muted" android:textSize="12sp" android:gravity="center"/>
+</LinearLayout>
+</ScrollView>
